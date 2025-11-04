@@ -103,7 +103,7 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
         btnMuatCSV = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblDataCuaca = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("AplikasiCekCuacaSederhana");
@@ -142,6 +142,11 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
         btnCekCuaca.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         btnCekCuaca.setForeground(new java.awt.Color(255, 255, 255));
         btnCekCuaca.setText("Cek Cuaca");
+        btnCekCuaca.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCekCuacaActionPerformed(evt);
+            }
+        });
 
         cmbLokasi.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
 
@@ -223,7 +228,7 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15), javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)), "TABEL DATA CUACA", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Poppins Black", 0, 12), new java.awt.Color(255, 255, 255)))); // NOI18N
         jPanel2.setPreferredSize(new java.awt.Dimension(250, 250));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblDataCuaca.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
                 {null, null, null},
@@ -234,7 +239,7 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
                 "Kota", "Suhu", "Kondisi"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblDataCuaca);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -261,6 +266,49 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSimpanCSVActionPerformed
 
+    private void btnCekCuacaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekCuacaActionPerformed
+        String kota = txtKota.getText().trim();
+        if (kota.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Masukkan nama kota terlebih dahulu!");
+            return;
+        }
+
+        JSONObject data = getWeatherData(kota);
+        if (data != null) {
+            JSONObject main = data.getJSONObject("main");
+            JSONArray weatherArr = data.getJSONArray("weather");
+            JSONObject weather = weatherArr.getJSONObject(0);
+
+            double suhu = main.getDouble("temp");
+            String kondisi = weather.getString("main");
+
+            lblSuhu.setText("Suhu: " + suhu + " °C");
+            lblKondisi.setText("Kondisi: " + kondisi);
+            setWeatherIcon(kondisi);
+
+            DefaultTableModel model = (DefaultTableModel) tblDataCuaca.getModel();
+            model.addRow(new Object[]{kota, suhu, kondisi});
+
+            // tambahkan ke daftar favorit otomatis
+            tambahCounterKota(kota);
+        }
+    }//GEN-LAST:event_btnCekCuacaActionPerformed
+
+      private void tambahCounterKota(String kota) {
+        int count = kotaCounter.getOrDefault(kota.toLowerCase(), 0) + 1;
+        kotaCounter.put(kota.toLowerCase(), count);
+        if (count >= BATAS_FAVORIT && !isKotaExist(kota)) {
+            cmbLokasi.addItem(kota);
+        }
+    }
+      
+      private boolean isKotaExist(String kota) {
+        for (int i = 0; i < cmbLokasi.getItemCount(); i++) {
+            if (cmbLokasi.getItemAt(i).equalsIgnoreCase(kota)) return true;
+        }
+        return false;
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -304,13 +352,13 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblCuca;
     private javax.swing.JLabel lblIconCuaca;
     private javax.swing.JLabel lblKondisi;
     private javax.swing.JLabel lblKota;
     private javax.swing.JLabel lblPilihKotaFavorit;
     private javax.swing.JLabel lblSuhu;
+    private javax.swing.JTable tblDataCuaca;
     private javax.swing.JTextField txtKota;
     // End of variables declaration//GEN-END:variables
 }
