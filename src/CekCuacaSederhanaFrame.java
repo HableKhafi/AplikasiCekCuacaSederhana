@@ -164,6 +164,11 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
         btnMuatCSV.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
         btnMuatCSV.setForeground(new java.awt.Color(255, 255, 255));
         btnMuatCSV.setText("Buka Data");
+        btnMuatCSV.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMuatCSVActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -263,7 +268,17 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSimpanCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanCSVActionPerformed
-        // TODO add your handling code here:
+        try (FileWriter fw = new FileWriter("data_cuaca.csv")) {
+            DefaultTableModel model = (DefaultTableModel) tblDataCuaca.getModel();
+            for (int i = 0; i < model.getRowCount(); i++) {
+                fw.write(model.getValueAt(i, 0) + "," 
+                        + model.getValueAt(i, 1) + "," 
+                        + model.getValueAt(i, 2) + "\n");
+            }
+            JOptionPane.showMessageDialog(this, "Data berhasil disimpan ke CSV!");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan: " + e.getMessage());
+        }
     }//GEN-LAST:event_btnSimpanCSVActionPerformed
 
     private void btnCekCuacaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekCuacaActionPerformed
@@ -293,6 +308,21 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
             tambahCounterKota(kota);
         }
     }//GEN-LAST:event_btnCekCuacaActionPerformed
+
+    private void btnMuatCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMuatCSVActionPerformed
+        try (BufferedReader br = new BufferedReader(new FileReader("data_cuaca.csv"))) {
+            DefaultTableModel model = (DefaultTableModel) tblDataCuaca.getModel();
+            model.setRowCount(0);
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] data = line.split(",");
+                model.addRow(data);
+            }
+            JOptionPane.showMessageDialog(this, "Data berhasil dimuat!");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat data: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnMuatCSVActionPerformed
 
       private void tambahCounterKota(String kota) {
         int count = kotaCounter.getOrDefault(kota.toLowerCase(), 0) + 1;
