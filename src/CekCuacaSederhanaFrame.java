@@ -3,18 +3,82 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 
+import java.io.*;
+import java.net.*;
+import java.util.HashMap;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import org.json.*;
 /**
  *
  * @author ASUS
  */
 public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
 
+    
+    private HashMap<String, Integer> kotaCounter = new HashMap<>();
+    private final int BATAS_FAVORIT = 3;
+    private String apiKey;
     /**
      * Creates new form CekCuacaSederhanaFrame
      */
     public CekCuacaSederhanaFrame() {
         initComponents();
+        
+        apiKey = loadApiKey(); // baca key dari file config.txt
+        
+        this.setSize(550, 670); // atur ukuran default jendela
+        this.setLocationRelativeTo(null); // tampil di tengah layar
     }
+
+    
+     // === Membaca API key dari file config.txt ===
+    private String loadApiKey() {
+        try (BufferedReader br = new BufferedReader(new FileReader("config.txt"))) {
+            String line = br.readLine();
+            if (line != null && line.startsWith("API_KEY=1c36de349c099d7c3090ccb8333f9a8d")) {
+                return line.substring(8).trim();
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal membaca API key: " + e.getMessage());
+        }
+        return "";
+    }
+    
+        // === Ambil data cuaca dari API ===
+    private JSONObject getWeatherData(String city) {
+        try {
+            String urlString = "https://api.openweathermap.org/data/2.5/weather?q=" 
+                    + city + "&appid=" + apiKey + "&units=metric";
+            URL url = new URL(urlString);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+            StringBuilder result = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                result.append(line);
+            }
+            reader.close();
+            return new JSONObject(result.toString());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal mengambil data cuaca: " + e.getMessage());
+            return null;
+        }
+    }
+    
+     // === Set gambar cuaca sesuai kondisi ===
+    private void setWeatherIcon(String kondisi) {
+        String iconPath = "src/icons/default.png";
+        if (kondisi.contains("Rain")) iconPath = "src/icons/hujan.png";
+        else if (kondisi.contains("Cloud")) iconPath = "src/icons/berawan.png";
+        else if (kondisi.contains("Clear")) iconPath = "src/icons/cerah.png";
+
+        lblIconCuaca.setIcon(new ImageIcon(iconPath));
+    }
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
