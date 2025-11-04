@@ -25,21 +25,177 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jPanel1 = new javax.swing.JPanel();
+        lblKota = new javax.swing.JLabel();
+        lblPilihKotaFavorit = new javax.swing.JLabel();
+        lblCuca = new javax.swing.JLabel();
+        lblIconCuaca = new javax.swing.JLabel();
+        lblSuhu = new javax.swing.JLabel();
+        lblKondisi = new javax.swing.JLabel();
+        txtKota = new javax.swing.JTextField();
+        btnCekCuaca = new javax.swing.JButton();
+        cmbLokasi = new javax.swing.JComboBox<>();
+        btnSimpanCSV = new javax.swing.JButton();
+        btnMuatCSV = new javax.swing.JButton();
+        jPanel2 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("AplikasiCekCuacaSederhana");
+
+        jPanel1.setBackground(new java.awt.Color(49, 49, 49));
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15), javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)), "Aplikasi Cek Cuaca Sederhana", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Poppins Black", 0, 14), new java.awt.Color(255, 255, 255)))); // NOI18N
+        jPanel1.setPreferredSize(new java.awt.Dimension(300, 300));
+
+        lblKota.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblKota.setForeground(new java.awt.Color(255, 255, 255));
+        lblKota.setText("Kota :");
+
+        lblPilihKotaFavorit.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblPilihKotaFavorit.setForeground(new java.awt.Color(255, 255, 255));
+        lblPilihKotaFavorit.setText("Pilih Kota  Favorit :");
+
+        lblCuca.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblCuca.setForeground(new java.awt.Color(255, 255, 255));
+        lblCuca.setText("Icon Cuaca :");
+
+        lblIconCuaca.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblIconCuaca.setForeground(new java.awt.Color(255, 255, 255));
+        lblIconCuaca.setText("Icon");
+
+        lblSuhu.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblSuhu.setForeground(new java.awt.Color(255, 255, 255));
+        lblSuhu.setText("Suhu : ");
+
+        lblKondisi.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblKondisi.setForeground(new java.awt.Color(255, 255, 255));
+        lblKondisi.setText("Kondisi : ");
+
+        txtKota.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+
+        btnCekCuaca.setBackground(new java.awt.Color(49, 49, 49));
+        btnCekCuaca.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        btnCekCuaca.setForeground(new java.awt.Color(255, 255, 255));
+        btnCekCuaca.setText("Cek Cuaca");
+
+        cmbLokasi.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+
+        btnSimpanCSV.setBackground(new java.awt.Color(49, 49, 49));
+        btnSimpanCSV.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        btnSimpanCSV.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanCSV.setText("Simpan Data");
+        btnSimpanCSV.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanCSVActionPerformed(evt);
+            }
+        });
+
+        btnMuatCSV.setBackground(new java.awt.Color(49, 49, 49));
+        btnMuatCSV.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        btnMuatCSV.setForeground(new java.awt.Color(255, 255, 255));
+        btnMuatCSV.setText("Buka Data");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap(42, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnSimpanCSV)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnMuatCSV))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(lblCuca)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(lblIconCuaca, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblPilihKotaFavorit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblSuhu, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblKondisi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbLokasi, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblKota, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(txtKota, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCekCuaca)))
+                .addContainerGap(153, Short.MAX_VALUE))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblKota)
+                    .addComponent(txtKota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCekCuaca))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPilihKotaFavorit)
+                    .addComponent(cmbLokasi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblIconCuaca)
+                    .addComponent(lblCuca, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSuhu)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblKondisi)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSimpanCSV)
+                    .addComponent(btnMuatCSV))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
+
+        jPanel2.setBackground(new java.awt.Color(49, 49, 49));
+        jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 10, 15), javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)), "TABEL DATA CUACA", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Poppins Black", 0, 12), new java.awt.Color(255, 255, 255)))); // NOI18N
+        jPanel2.setPreferredSize(new java.awt.Dimension(250, 250));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Kota", "Suhu", "Kondisi"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 498, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 10, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(jPanel2, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSimpanCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanCSVActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanCSVActionPerformed
 
     /**
      * @param args the command line arguments
@@ -77,5 +233,20 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCekCuaca;
+    private javax.swing.JButton btnMuatCSV;
+    private javax.swing.JButton btnSimpanCSV;
+    private javax.swing.JComboBox<String> cmbLokasi;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblCuca;
+    private javax.swing.JLabel lblIconCuaca;
+    private javax.swing.JLabel lblKondisi;
+    private javax.swing.JLabel lblKota;
+    private javax.swing.JLabel lblPilihKotaFavorit;
+    private javax.swing.JLabel lblSuhu;
+    private javax.swing.JTextField txtKota;
     // End of variables declaration//GEN-END:variables
 }
